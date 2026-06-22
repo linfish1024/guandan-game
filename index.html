@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>掼蛋教学游戏 🃏</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🃏</text></svg>">
+</head>
+<body>
+<div id="game-container">
+  <!-- Header -->
+  <div class="game-header">
+    <div class="game-title">🃏 掼蛋教学游戏</div>
+    <div class="header-btns">
+      <button class="header-btn" id="btn-rules">📖 牌型说明</button>
+      <button class="header-btn" id="btn-restart">🔄 重新开始</button>
+    </div>
+  </div>
+
+  <!-- Game Board -->
+  <div class="game-board">
+    <!-- Opponents -->
+    <div class="opponent" id="opponent-left"></div>
+    <div class="opponent" id="opponent-top"></div>
+    <div class="opponent" id="opponent-right"></div>
+
+    <!-- Play Area -->
+    <div id="play-area"></div>
+
+    <!-- Player Area -->
+    <div class="player-area">
+      <div id="status-bar"></div>
+      <div class="card-type-display" id="card-type-display"></div>
+      <div id="player-hand"></div>
+      <div id="hint-panel"></div>
+      <div class="player-controls">
+        <button class="btn btn-hint" id="btn-hint">💡 提示</button>
+        <button class="btn btn-play" id="btn-play">✅ 出牌</button>
+        <button class="btn btn-pass" id="btn-pass">❌ 不要</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Rules Modal -->
+<div class="modal-overlay" id="rules-modal">
+  <div class="modal">
+    <span class="modal-close" id="btn-close-rules">&times;</span>
+    <h2>📖 掼蛋牌型说明</h2>
+    <p style="color:#666;font-size:13px;margin-bottom:12px">从大到小排列，了解每种牌型是掼蛋的基础</p>
+    <ul class="rules-list" id="rules-list-content"></ul>
+    <div style="margin-top:16px;padding:12px;background:#f5f5f5;border-radius:8px;font-size:13px;color:#666">
+      <strong>💡 教学小贴士：</strong>
+      <ul style="margin-left:20px;margin-top:6px;line-height:1.8">
+        <li>炸弹可以压任何非炸弹牌型</li>
+        <li>王炸（火箭）是最大的牌型</li>
+        <li>顺子和连对中不能包含2和王</li>
+        <li>三带二必须带一对，不能带两张散牌</li>
+        <li>遇到困难随时点"💡 提示"获取建议</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Game Over Modal -->
+<div class="modal-overlay" id="game-over-modal">
+  <div class="modal game-over-modal">
+    <div class="go-title" id="go-title"></div>
+    <div id="go-detail"></div>
+    <div style="margin-top:20px">
+      <button class="btn btn-play" id="btn-restart-2" onclick="UI.handleRestart()" style="width:100%">🔄 再来一局</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="patterns.js"></script>
+<script src="game.js"></script>
+<script src="ai.js"></script>
+<script src="teacher.js"></script>
+<script src="ui.js"></script>
+<script>
+// 填充牌型说明列表
+document.addEventListener('DOMContentLoaded', () => {
+  const list = document.getElementById('rules-list-content');
+  const types = Teacher.getAllTypes();
+  list.innerHTML = types.map(t => `
+    <li class="rule-item">
+      <span class="rule-name">${t.name}</span>
+      <span class="rule-example">${t.example}</span>
+      <div class="rule-desc">${t.desc}</div>
+    </li>
+  `).join('');
+});
+</script>
+</body>
+</html>
